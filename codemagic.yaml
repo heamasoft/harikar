@@ -18,6 +18,12 @@ workflows:
       # iOS 26 SDK (Xcode 26+); 16.4 uploads are rejected.
       xcode: latest
       cocoapods: default
+      # Group holds CERTIFICATE_PRIVATE_KEY (RSA key, PEM) — the private
+      # key of the App Store distribution certificate. Without it
+      # fetch-signing-files fails with "Cannot save Signing Certificates
+      # without certificate private key".
+      groups:
+        - ios_signing
       vars:
         BUNDLE_ID: "com.heamasoft.harikar"
 
@@ -98,7 +104,9 @@ workflows:
           set -e
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
-            --type IOS_APP_STORE --create
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
           keychain add-certificates
           xcode-project use-profiles
 
