@@ -101,8 +101,41 @@ class _AdsManagementPageState extends State<AdsManagementPage> {
       _fetchAds();
     } else {
       AppLogger.error('Delete ad failed: ${response.error}', tag: 'ADS');
-      _snack(S.adsDeleteFailed.of(context));
+      _snack(_withReason(S.adsDeleteFailed.of(context), response.error));
     }
+  }
+
+  String _withReason(String msg, String? reason) =>
+      (reason == null || reason.isEmpty) ? msg : '$msg\n$reason';
+
+  Future<bool> _setAdsFlag(String id, bool on) async {
+    final r = await ApiService.instance.post(
+      AppConstants.updateAdsStatusEndpoint,
+      fields: {'id': id, 'ads': on ? '1' : '0'},
+    );
+    if (!r.success) {
+      AppLogger.error('Set ads=$on for $id failed: ${r.error}', tag: 'ADS');
+      _lastError = r.error;
+    }
+    return r.success;
+  }
+
+  String? _lastError;
+
+  /// Replace an existing ad with another listing.
+  Future<void> _replaceAd(String oldId) async {
+    final result = await Navigator.push<Map<String, dynamic>>(
+        context, MaterialPageRoute(builder: (_) => SelectDetailPage()));
+    if (result == null || !result.containsKey('id') || !mounted) return;
+    final newId = result['id'].toString();
+    if (newId == oldId) return;
+
+    _lastError = null;
+    // Turn the new one on first so a failure never leaves a gap.
+    final ok = await _setAdsFlag(newId, true) && await _setAdsFlag(oldId, false);
+    if (!mounted) return;
+    if (!ok) _snack(_withReason(S.adsUpdateFailed.of(context), _lastError));
+    _fetchAds();
   }
 
   void _confirmDelete(String id) {
@@ -161,7 +194,7 @@ class _AdsManagementPageState extends State<AdsManagementPage> {
         AppLogger.info('Ad added successfully', tag: 'ADS');
         _fetchAds();
       } else {
-        _snack(S.adsAddFailed.of(context));
+        _snack(_withReason(S.adsAddFailed.of(context), response.error));
       }
     }
   }
@@ -364,9 +397,30 @@ class _AdsManagementPageState extends State<AdsManagementPage> {
               ),
             ),
           ),
+          // Replace (edit) pill button
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: Material(
+              color: AppTheme.accent.withOpacity(0.10),
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => _replaceAd(ad['id']),
+                child: Tooltip(
+                  message: S.adsReplaceTooltip.of(context),
+                  child: const SizedBox(
+                    width: 38,
+                    height: 38,
+                    child: Icon(Icons.swap_horiz_rounded,
+                        color: AppTheme.accent, size: 20),
+                  ),
+                ),
+              ),
+            ),
+          ),
           // Delete pill button
           Padding(
-            padding: const EdgeInsets.only(right: 8, left: 8),
+            padding: const EdgeInsets.only(right: 4, left: 8),
             child: Material(
               color: AppTheme.error.withOpacity(0.10),
               shape: const CircleBorder(),

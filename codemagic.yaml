@@ -11,12 +11,12 @@ workflows:
       app_store_connect: Harikar
 
     environment:
-      # Pinned to match local dev — font_awesome_flutter 10.9.1 doesn't
-      # build on Flutter 3.44+ (IconData became final). Do NOT use 'stable'.
-      flutter: 3.32.5
-      # Pinned too: 'latest' rolls onto Xcode versions newer than this
-      # Flutter release supports, which fails at the Runner build phase.
-      xcode: 16.4
+      # Pinned to match local dev. pubspec.lock needs Dart >= 3.11, and
+      # font_awesome_flutter is now 11.x (builds on 3.44+).
+      flutter: 3.47.2
+      # Apple requires apps uploaded since April 2026 to be built with the
+      # iOS 26 SDK (Xcode 26+); 16.4 uploads are rejected.
+      xcode: latest
       cocoapods: default
       vars:
         BUNDLE_ID: "com.heamasoft.harikar"

@@ -11,6 +11,7 @@ import 'core/app_constants.dart';
 import 'core/app_info.dart';
 import 'core/app_logger.dart';
 import 'core/app_theme.dart';
+import 'core/session.dart';
 import 'models/user_model.dart';
 import 'screens/splash_screen.dart';
 import 'screens/login_screen.dart';
@@ -41,6 +42,12 @@ void main() {
     // Load app version from pubspec.yaml so any UI (drawer footer,
     // about page, etc.) can read it synchronously via AppInfo.version.
     await AppInfo.load();
+
+    // Restore the API session token BEFORE any screen can fire a
+    // request. ApiService reads it synchronously when building headers,
+    // so loading it late would send the first few calls unauthenticated
+    // and bounce the user to the login screen on a warm start.
+    await Session.instance.load();
 
     // Load saved language BEFORE runApp so locale is correct from frame 1
     final prefs = await SharedPreferences.getInstance();

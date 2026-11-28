@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_constants.dart';
+import '../services/api_service.dart';
 
 class UserModel with ChangeNotifier {
   String _name = '';
@@ -41,6 +42,12 @@ class UserModel with ChangeNotifier {
     _role = '';
     _city = '';
     notifyListeners();
+
+    // Revoke the token server-side as well, so a copy of it lifted from
+    // the device cannot keep making requests. prefs.clear() below wipes
+    // the local copy either way.
+    await ApiService.instance.logout();
+
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
   }

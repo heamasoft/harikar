@@ -102,6 +102,10 @@ class _AddSubCategoryScreenState extends State<AddSubCategoryScreen> {
     try {
       final request = http.MultipartRequest(
           'POST', Uri.parse(AppConstants.addSubcategoryEndpoint));
+      // Multipart requests build their own headers, so the bearer token
+      // has to be attached explicitly -- without it the server answers 401.
+      request.headers.addAll(ApiService.instance.authHeaders());
+
       request.fields['category_id'] = _selectedCategoryId!;
       request.fields['name'] = name;
 
@@ -207,6 +211,10 @@ class _AddSubCategoryScreenState extends State<AddSubCategoryScreen> {
       try {
         final request = http.MultipartRequest(
             'POST', Uri.parse(AppConstants.updateSubcategoryEndpoint));
+        // Multipart requests build their own headers, so the bearer token
+        // has to be attached explicitly -- without it the server answers 401.
+        request.headers.addAll(ApiService.instance.authHeaders());
+
         request.fields['id'] = sub['id'].toString();
         request.fields['name'] = ctrl.text.trim();
         if (newImg != null) {

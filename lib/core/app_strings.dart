@@ -259,6 +259,10 @@ class S {
   static const adsAddTooltip = TString('إضافة إعلان', 'زێدەکرنا ریکلامی');
   static const adsEmpty = TString('لا توجد إعلانات', 'چ ریکلام نینن');
   static const adsActiveBadge = TString('إعلان نشط', 'ریکلام چالاک');
+  static const adsReplaceTooltip =
+      TString('تغيير الإعلان', 'گوهۆڕینا ریکلامی');
+  static const adsUpdateFailed =
+      TString('فشل تحديث الإعلان', 'خەلەتی د نووکرنا ریکلامی دا');
 
   // ── DetailsPage (admin list) ─────────────────────────────
   static const detailsDeleteSuccess =

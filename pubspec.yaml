@@ -2,10 +2,10 @@ name: harikar
 description: "Harikar project."
 
 # Marketing version + Android versionCode. Bump BOTH for every Play
-# upload — Play rejects a versionCode that was already used, even by a
+# upload â€” Play rejects a versionCode that was already used, even by a
 # discarded/rolled-back release. (Play production is 1.0.5; 18 may
 # already be consumed, so this release jumps to 20.)
-version: 1.0.7+21
+version: 1.0.8+22
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -26,7 +26,7 @@ dependencies:
   blur: ^4.0.2
   cached_network_image: ^3.3.0
   url_launcher: ^6.1.7
-  font_awesome_flutter: ^10.7.0
+  font_awesome_flutter: ^11.0.0
   photo_view: ^0.15.0
   dropdown_search: ^6.0.2
   package_info_plus: ^8.0.0

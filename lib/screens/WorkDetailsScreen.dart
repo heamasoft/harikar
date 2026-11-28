@@ -773,7 +773,7 @@ class _WorkDetailsScreenState extends State<WorkDetailsScreen> {
   }
 
   Widget _miniIconButton({
-    required IconData icon,
+    required FaIconData icon,
     required Color color,
     required VoidCallback onTap,
   }) {

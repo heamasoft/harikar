@@ -149,6 +149,10 @@ class _UpdateDetailsPageState extends State<UpdateDetailsPage> {
       final request = http.MultipartRequest(
           'POST', Uri.parse(AppConstants.updateDetailsEndpoint));
 
+      // Multipart requests build their own headers, so the bearer token
+      // has to be attached explicitly -- without it the server answers 401.
+      request.headers.addAll(ApiService.instance.authHeaders());
+
       request.fields['id'] = widget.detailId;
       request.fields['sub_category_id'] = _selectedSubCategory ?? '';
       request.fields['user_id'] = _selectedUser ?? '';

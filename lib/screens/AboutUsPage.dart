@@ -207,7 +207,7 @@ class AboutUsPage extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: _miniContactButton(
-                  icon: FontAwesomeIcons.whatsapp,
+                  icon: FontAwesomeIcons.whatsapp.data,
                   label: 'WhatsApp',
                   bg: const Color(0xFF25D366).withOpacity(0.10),
                   fg: const Color(0xFF25D366),
@@ -416,7 +416,7 @@ class AboutUsPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (faIcon)
-                FaIcon(icon, color: fg, size: 16)
+                FaIcon(FaIconData(icon), color: fg, size: 16)
               else
                 Icon(icon, color: fg, size: 18),
               const SizedBox(width: 8),

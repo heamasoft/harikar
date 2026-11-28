@@ -51,10 +51,9 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
     AppLogger.info('Login attempt: $input', tag: 'LOGIN');
 
-    final response = await ApiService.instance.post(
-      AppConstants.loginEndpoint,
-      jsonBody: {'input': input, 'password': password},
-    );
+    // login() also stores the bearer token; without it every admin /
+    // owner request is rejected as "not logged in".
+    final response = await ApiService.instance.login(input, password);
 
     if (!mounted) return;
     setState(() => _isLoading = false);

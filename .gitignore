@@ -53,3 +53,9 @@ app.*.map.json
 *.keystore
 **/key.properties
 upload_certificate.pem
+
+# Backend copies, DB dumps and secrets - never commit
+__legaryan*/
+*.sql
+_config.php
+legaryan_secrets.php

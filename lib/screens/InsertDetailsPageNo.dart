@@ -210,6 +210,10 @@ class _InsertDetailsPageNoState extends State<InsertDetailsPageNo> {
       final request = http.MultipartRequest(
           'POST', Uri.parse(AppConstants.insertDetailsEndpoint));
 
+      // Multipart requests build their own headers, so the bearer token
+      // has to be attached explicitly -- without it the server answers 401.
+      request.headers.addAll(ApiService.instance.authHeaders());
+
       request.fields['sub_category_id'] = _selectedSubCategory ?? '';
       request.fields['user_id'] = _selectedUser ?? '';
       request.fields['name'] = _nameCtrl.text.trim();

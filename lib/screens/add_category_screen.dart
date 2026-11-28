@@ -102,6 +102,10 @@ class _AddCategoryScreenState extends State<AddCategoryScreen> {
     try {
       final request = http.MultipartRequest(
           'POST', Uri.parse(AppConstants.addCategoryEndpoint));
+      // Multipart requests build their own headers, so the bearer token
+      // has to be attached explicitly -- without it the server answers 401.
+      request.headers.addAll(ApiService.instance.authHeaders());
+
       request.fields['category_name'] = name;
       if (_selectedImage != null) {
         if (kIsWeb) {
@@ -215,6 +219,10 @@ class _AddCategoryScreenState extends State<AddCategoryScreen> {
       try {
         final request = http.MultipartRequest(
             'POST', Uri.parse(AppConstants.updateCategoryEndpoint));
+        // Multipart requests build their own headers, so the bearer token
+        // has to be attached explicitly -- without it the server answers 401.
+        request.headers.addAll(ApiService.instance.authHeaders());
+
         request.fields['id'] = category['id'].toString();
         request.fields['category_name'] = _editNameController.text.trim();
         if (_newImage != null) {
