@@ -8,7 +8,10 @@ workflows:
     # is named "Harikar" (Key ID LZ72XZ3TCQ). This provides auth for both
     # code signing and publishing.
     integrations:
-      app_store_connect: Harikar
+      # "Harikar" in Codemagic held a stale key (P4XSL5RZ3H) that Apple
+      # rejects with 401. HMH_ASC_API_KEY = GXQDY7QMXC ("codemagic-admin",
+      # Admin role) in the same App Store Connect team.
+      app_store_connect: HMH_ASC_API_KEY
 
     environment:
       # Pinned to match local dev. pubspec.lock needs Dart >= 3.11, and
